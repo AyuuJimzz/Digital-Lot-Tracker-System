@@ -1,0 +1,42 @@
+{
+  "name": "back-end",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit tests/password_reset_safety.test.js tests/database_ssl.test.js tests/production_preflight.test.js tests/pending_lot_reminders.test.js tests/former_agent_attribution.test.js tests/startup_and_migration_safety.test.js tests/payment_terms_amortization.test.js tests/subdivision_colors_persistence.test.js tests/monthly_sales_sheet.test.js tests/dashboard_project_stats.test.js",
+    "start": "node --max-old-space-size=450 src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:setup": "node scripts/setup_schema.js",
+    "db:migrate-system-state": "node scripts/migrate_system_state.js",
+    "db:migrate-login-history": "node scripts/migrate_login_history.js",
+    "db:migrate-lot-status-dates": "node scripts/migrate_lot_status_dates.js",
+    "db:migrate-sale-date-audit": "node scripts/migrate_sale_date_audit.js",
+    "db:preflight": "node scripts/production_preflight.js",
+    "db:export": "node scripts/export_backup.js",
+    "db:pull-cloud": "node scripts/pull_cloud_db.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.6.2",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.17.2",
+    "node-schedule": "^2.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
